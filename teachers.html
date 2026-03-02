@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اساتذہ و معلمات - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1572889601072-aee784b16212?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .teacher-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #edf2f7;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .teacher-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid #fff;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 2;
+        }
+
+        .teacher-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--primary-dark);
+            z-index: 1;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .teacher-name {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .teacher-title {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .teacher-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .teacher-meta {
+            border-top: 1px solid #edf2f7;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .teacher-meta i {
+            color: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">اساتذہ و معلمات</h1>
+            <p style="color: var(--secondary-color);">جامعہ کا جید، مستند اور انتہائی قابل تدریسی عملہ</p>
+        </div>
+    </div>
+
+    <div class="container section">
+        <div class="reveal slide-up">
+            <div class="text-center mb-5">
+                <h2 class="section-title">ہمارا قابل فخر تدریسی عملہ</h2>
+                <p class="text-muted" style="max-width: 700px; margin: 0 auto;">جامعہ انوار العلوم قاسمیہ میں پاکستان
+                    بھر کی مستند اور چنیدہ معلمات و اساتذہ طالبات کی دینی، عصری اور اخلاقی تربیت کے فرائض سرانجام دے رہے
+                    ہیں۔</p>
+            </div>
+
+            <!-- Founders / Seniors -->
+            <div class="teachers-grid mb-5">
+                <!-- Principal -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar"><i class="fas fa-user-tie"></i></div>
+                    <h3 class="teacher-name">مولانا محمد اسحاق لغاری</h3>
+                    <div class="teacher-title">بانی و مہتمم (پرنسپل)</div>
+                    <p class="teacher-desc">شیخ الحدیث و استادِ تفسیر۔ آپ جامعہ کے بانی اور سرپرستِ اعلیٰ ہیں۔ گزشتہ 25
+                        سال سے تدریس و دعوت کے شعبے سے وابستہ ہیں۔</p>
+                    <div class="teacher-meta">
+                        <span><i class="fas fa-graduation-cap"></i> الشہادۃ العالمیہ</span>
+                        <span><i class="fas fa-clock"></i> 25 سالہ تجربہ</span>
+                    </div>
+                </div>
+
+                <!-- Academic Head -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#fce7f3; color:#db2777;"><i
+                            class="fas fa-user-graduate"></i></div>
+                    <h3 class="teacher-name">عالمہ خدیجہ فاطمہ</h3>
+                    <div class="teacher-title">ناظمہ تعلیمات (وائس پرنسپل)</div>
+                    <p class="teacher-desc">استادِ فقہ و عربی ادب۔ جامعہ میں تدریسی امور اور امتحانات کی نگرانی کی ذمہ
+                        داریاں احسن انداز میں نبھا رہی ہیں۔</p>
+                    <div class="teacher-meta">
+                        <span><i class="fas fa-graduation-cap"></i> ایم اے اسلامک اسٹڈیز</span>
+                        <span><i class="fas fa-clock"></i> 15 سالہ تجربہ</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-center mt-5 mb-4"
+                style="color: var(--primary-dark); font-size: 1.8rem; position:relative; overflow:hidden;">
+                <span
+                    style="display:inline-block; position:relative; padding:0 1rem; background:var(--bg-color); z-index:10;">شعبہ
+                    درس نظامی (عالمات)</span>
+                <div style="position:absolute; top:50%; left:0; right:0; height:1px; background:#cbd5e1; z-index:1;">
+                </div>
+            </h3>
+
+            <!-- Female Teachers Grid -->
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#e0e7ff; color:#4f46e5;"><i
+                            class="fas fa-book-reader"></i></div>
+                    <h3 class="teacher-name">عالمہ عائشہ صدیقہ</h3>
+                    <div class="teacher-title">استادِ تفسیر و ترجمہ قرآن</div>
+                    <p class="teacher-desc">درجہ خامسہ اور سابعہ میں تفسیرِ جلالین اور ترجمہ پڑھاتی ہیں۔</p>
+                    <div class="teacher-meta">
+                        <span><i class="fas fa-university"></i> وفاق المدارس</span>
+                    </div>
+                </div>
+
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#fef3c7; color:#d97706;"><i class="fas fa-mosque"></i>
+                    </div>
+                    <h3 class="teacher-name">عالمہ مریم احمد</h3>
+                    <div class="teacher-title">استادِ حدیث (مشکاۃ المصابیح)</div>
+                    <p class="teacher-desc">علم الحدیث اور تخریجِ احادیث کی ماہر معلّمہ ہیں۔</p>
+                    <div class="teacher-meta">
+                        <span><i class="fas fa-graduation-cap"></i> الشہادۃ العالمیہ</span>
+                    </div>
+                </div>
+
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#d1fae5; color:#059669;"><i
+                            class="fas fa-balance-scale"></i></div>
+                    <h3 class="teacher-name">عالمہ زینب نور</h3>
+                    <div class="teacher-title">استادِ فقہ و اصولِ فقہ</div>
+                    <p class="teacher-desc">ہدایہ اور اصول شاشی انتہائی سہل انداز میں پڑھانے کی ماہر۔</p>
+                    <div class="teacher-meta">
+                        <span><i class="fas fa-university"></i> جامعۃ الرشید</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-center mt-5 mb-4"
+                style="color: var(--primary-dark); font-size: 1.8rem; position:relative; overflow:hidden;">
+                <span
+                    style="display:inline-block; position:relative; padding:0 1rem; background:var(--bg-color); z-index:10;">شعبہ
+                    تجوید و حفظ القرآن</span>
+                <div style="position:absolute; top:50%; left:0; right:0; height:1px; background:#cbd5e1; z-index:1;">
+                </div>
+            </h3>
+
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#fce7f3; color:#be185d;"><i class="fas fa-quran"></i>
+                    </div>
+                    <h3 class="teacher-name">قاریہ فاطمہ زہرا</h3>
+                    <div class="teacher-title">عربجہ حفظ (صداقتِ لہجہ)</div>
+                    <p class="teacher-desc">طالبات کو مصری لہجے اور کامل تجوید کے ساتھ حفظ کرواتی ہیں۔</p>
+                </div>
+
+                <div class="teacher-card">
+                    <div class="teacher-avatar" style="background:#e0f2fe; color:#0369a1;"><i
+                            class="fas fa-chalkboard"></i></div>
+                    <h3 class="teacher-name">قاریہ حلیمہ سعدیہ</h3>
+                    <div class="teacher-title">استادِ تجوید و قرأت</div>
+                    <p class="teacher-desc">قواعدِ تجوید اور مخارج کی درستگی پر خصوصی توجہ دیتی ہیں۔</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

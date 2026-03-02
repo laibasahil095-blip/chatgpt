@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سرپرست پورٹل ڈیش بورڈ - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Reuse core dashboard structure */
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #64748b;
+            color: #fff;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .nav-menu {
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            color: #e2e8f0;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            border-right: 4px solid #fff;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-right: 280px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 90;
+            position: sticky;
+            top: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: #94a3b8;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .user-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .content-area {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-right: 4px solid transparent;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .stat-info .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-family: var(--font-sans);
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        /* Student select dropdown for parents with multiple kids */
+        .child-selector {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-users"></i></div>
+                <div class="sidebar-title">سرپرست پورٹل</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="portal-parent.html" class="nav-item active">
+                    <i class="fas fa-chart-pie"></i> تعلیمی کارکردگی
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-calendar-check"></i> حاضری کا ریکارڈ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-invoice-dollar"></i> فیس اور بقایا جات
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bell"></i> اسکول نوٹس بورڈ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-envelope"></i> اساتذہ سے رابطہ
+                </a>
+                <a href="login.html" class="nav-item mt-4" style="color: #fca5a5;">
+                    <i class="fas fa-sign-out-alt"></i> لاگ آؤٹ
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <span style="font-weight: 600; color: var(--text-muted); display:none;" class="mobile-hide">سرپرست
+                        پورٹل</span>
+                    <select class="child-selector">
+                        <option>عائشہ صدیقہ (درجہ رابعہ)</option>
+                        <option>مریم عبداللہ (درجہ اولیٰ)</option>
+                    </select>
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-info text-left">
+                        <strong>محمد عبداللہ</strong>
+                        <span>والد مکرم</span>
+                    </div>
+                    <div class="avatar">م</div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <h1 class="page-title">عائشہ صدیقہ کی تعلیمی رپورٹ</h1>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card" style="border-left: 4px solid var(--success-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(56,161,105,0.1); color: var(--success-color);"><i
+                                class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3>موجودہ ماہ کی حاضری</h3>
+                            <div class="num text-success">95%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--primary-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(10,107,47,0.1); color: var(--primary-color);"><i
+                                class="fas fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>آخری ماہانہ ٹیسٹ</h3>
+                            <div class="num">88% (A)</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--danger-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(229,62,62,0.1); color: var(--danger-color);"><i
+                                class="fas fa-file-invoice"></i></div>
+                        <div class="stat-info">
+                            <h3>واجب الادا فیس</h3>
+                            <div class="num">Rs. 4,500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dash Grid -->
+                <div class="dash-grid">
+
+                    <!-- Left Column -->
+                    <div>
+                        <div class="panel mb-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-history text-primary"></i> حالیہ سرگرمیاں اور
+                                    نتائج</h2>
+                            </div>
+
+                            <div
+                                style="border-left: 2px solid #e2e8f0; margin-right: 1rem; padding-right: 1.5rem; position: relative;">
+
+                                <div style="margin-bottom: 1.5rem; position: relative;">
+                                    <div
+                                        style="position: absolute; right: -1.95rem; top: 0; width: 16px; height: 16px; background: var(--success-color); border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.5rem; font-size: 1.05rem;">ماہانہ ٹیسٹ کا نتیجہ آ گیا ہے
+                                    </h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">عائشہ نے اصوال
+                                        شاشی کے ٹیسٹ میں 45/50 نمبر حاصل کیے ہیں۔ شاندار کارکردگی!</p>
+                                    <span
+                                        style="font-size: 0.8rem; color: #94a3b8; display: block; margin-top: 0.5rem;">2
+                                        دن پہلے</span>
+                                </div>
+
+                                <div style="margin-bottom: 1.5rem; position: relative;">
+                                    <div
+                                        style="position: absolute; right: -1.95rem; top: 0; width: 16px; height: 16px; background: var(--danger-color); border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.5rem; font-size: 1.05rem;">طالبہ کی غیر حاضری</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">عائشہ آج کی آن
+                                        لائن کلاس (تفسیر) میں غیر حاضر تھیں۔ برائے مہربانی وجہ بتائیں۔</p>
+                                    <span
+                                        style="font-size: 0.8rem; color: #94a3b8; display: block; margin-top: 0.5rem;">4
+                                        دن پہلے</span>
+                                </div>
+
+                                <div style="position: relative;">
+                                    <div
+                                        style="position: absolute; right: -1.95rem; top: 0; width: 16px; height: 16px; background: var(--primary-color); border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.5rem; font-size: 1.05rem;">فیس چالان جمع ہو گیا</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">ماہ اکتوبر کی
+                                        فیس کامیابی سے موصول ہو گئی ہے۔ جزاک اللہ۔</p>
+                                    <span
+                                        style="font-size: 0.8rem; color: #94a3b8; display: block; margin-top: 0.5rem;">10
+                                        دن پہلے</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div>
+                        <!-- Fee Status -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-wallet"
+                                        style="color: var(--danger-color);"></i> فیس واؤچر</h2>
+                            </div>
+
+                            <div style="text-align: center; padding: 1rem 0;">
+                                <div
+                                    style="font-size: 2rem; font-weight: bold; color: var(--primary-dark); font-family: var(--font-sans); margin-bottom: 0.5rem;">
+                                    Rs. 4,500</div>
+                                <span class="badge"
+                                    style="background: rgba(229,62,62,0.1); color: var(--danger-color); margin-bottom: 1.5rem;">ڈیو
+                                    ڈیٹ: 05 نومبر 2026</span>
+
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">ماہ نومبر
+                                    کی ٹیوشن فیس۔ برائے مہربانی مقررہ تاریخ سے پہلے جمع کروائیں۔</p>
+
+                                <button class="btn btn-primary w-100" style="margin-bottom: 0.5rem;"><i
+                                        class="fas fa-credit-card"></i> آن لائن ادائیگی کریں</button>
+                                <button class="btn btn-outline w-100"><i class="fas fa-download"></i> چالان ڈاؤنلوڈ
+                                    کریں</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آن لائن داخلہ فارم - جامعہ انوار العلوم قاسمیہ للبنات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .admission-container {
+            max-width: 800px;
+            margin: -3rem auto 5rem;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-section-title {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--secondary-dark);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(10, 107, 47, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--danger-color);
+            margin-right: 0.25rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+            transition: all var(--transition-normal);
+        }
+
+        .step.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(10, 107, 47, 0.2);
+        }
+
+        .step.completed {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn var(--transition-fast);
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #f8fafc;
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23128c40%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: left 1rem top 50%;
+            background-size: 0.65rem auto;
+            padding-left: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .admission-container {
+                padding: 2rem 1.5rem;
+                margin-top: -2rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Header injected via JS -->
+    <div id="header-container"></div>
+
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">آن لائن داخلہ فارم</h1>
+            <p style="color: var(--secondary-color);">داخلے کے لیے برائے مہربانی درج ذیل معلومات درست فراہم کریں۔</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="admission-container reveal slide-up">
+
+            <div class="step-indicator">
+                <div class="step active" id="indicator-1">1</div>
+                <div class="step" id="indicator-2">2</div>
+                <div class="step" id="indicator-3">3</div>
+            </div>
+
+            <form id="admissionForm" onsubmit="event.preventDefault(); submitForm();">
+
+                <!-- Step 1: Personal Info -->
+                <div class="form-step active" id="step-1">
+                    <h2 class="form-section-title">ذاتی معلومات (طالبہ)</h2>
+
+                    <div class="form-group">
+                        <label class="form-label required">کورس کا انتخاب</label>
+                        <select class="form-select" required>
+                            <option value="">-- کورس منتخب کریں --</option>
+                            <option value="darse-nizami">درس نظامی (عالمہ کورس 8 سالہ)</option>
+                            <option value="hifz">حفظ القرآن الکریم (3 سالہ)</option>
+                            <option value="tajweed">تجوید و قرأت (1 سالہ)</option>
+                            <option value="online">آن لائن شارٹ کورسز (LMS)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label required">طالبہ کا پورا نام</label>
+                            <input type="text" class="form-control" placeholder="اردو یا انگلش میں" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">والد کا نام</label>
+                            <input type="text" class="form-control" placeholder="اردو یا انگلش میں" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label required">تاریخ پیدائش</label>
+                            <input type="date" class="form-control" style="direction: ltr; text-align: right;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">ب فارم / شناختی کارڈ نمبر</label>
+                            <input type="text" class="form-control" placeholder="00000-0000000-0"
+                                style="direction: ltr; text-align: right;" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="justify-content: flex-end;">
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">اگلا مرحلہ <i
+                                class="fas fa-arrow-left"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contact & Academic -->
+                <div class="form-step" id="step-2">
+                    <h2 class="form-section-title">رابطہ اور تعلیمی معلومات</h2>
+
+                    <div class="form-group">
+                        <label class="form-label required">مکمل رہائشی پتہ</label>
+                        <textarea class="form-control" rows="3" placeholder="موجودہ رہائش کا مکمل پتہ درج کریں"
+                            required></textarea>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label required">والد / سرپرست کا موبائل نمبر</label>
+                            <input type="tel" class="form-control" placeholder="03xx-xxxxxxx"
+                                style="direction: ltr; text-align: right;" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ای میل (اگر ہو)</label>
+                            <input type="email" class="form-control" placeholder="example@email.com"
+                                style="direction: ltr; text-align: right;">
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label class="form-label required">آخری تعلیمی قابلیت</label>
+                        <select class="form-select" required>
+                            <option value="">-- منتخب کریں --</option>
+                            <option value="primary">پرائمری</option>
+                            <option value="middle">مڈل</option>
+                            <option value="matric">میٹرک</option>
+                            <option value="inter">انٹرمیڈیٹ</option>
+                            <option value="grad">گریجویشن یا اس سے زیادہ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(1)"><i
+                                class="fas fa-arrow-right"></i> پچھلا مرحلہ</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">اگلا مرحلہ <i
+                                class="fas fa-arrow-left"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documents -->
+                <div class="form-step" id="step-3">
+                    <h2 class="form-section-title">ضروری دستاویزی ثبوت</h2>
+                    <p class="mb-4 text-muted">برائے مہربانی درج ذیل دستاویزات کی صاف تصاویر یا پی ڈی ایف اپلوڈ کریں۔
+                        (زیادہ سے زیادہ سائز: 2MB)</p>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label required">ب فارم یا شناختی کارڈ کی تصویر</label>
+                            <div class="upload-area">
+                                <div class="upload-icon"><i class="fas fa-id-card"></i></div>
+                                <div>کلک کریں یا فائل یہاں ڈریگ کریں</div>
+                                <small class="text-muted mt-2 d-block">JPG, PNG یا PDF</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">طالبہ کی پاسپورٹ سائز تصویر (حجاب کے ساتھ)</label>
+                            <div class="upload-area">
+                                <div class="upload-icon"><i class="fas fa-user-circle"></i></div>
+                                <div>کلک کریں یا فائل یہاں ڈریگ کریں</div>
+                                <small class="text-muted mt-2 d-block">صرف JPG یا PNG</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4 p-3"
+                        style="background:#f8fafc; border-radius:var(--radius-md); border:1px solid #e2e8f0;">
+                        <label style="display: flex; align-items: start; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" style="margin-top: 0.5rem; width: 1.2rem; height: 1.2rem;" required>
+                            <span style="font-size: 0.95rem;">میں حلفیہ اقرار کرتا/کرتی ہوں کہ درج بالا تمام معلومات
+                                درست ہیں اور میں جامعہ کے تمام قواعد و ضوابط کی مکمل پابندی کروں گا۔ بظاہر خلاف ورزی پر
+                                جامعہ کا فیصلہ حتمی ہوگا۔</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(2)"><i
+                                class="fas fa-arrow-right"></i> پچھلا مرحلہ</button>
+                        <button type="submit" class="btn btn-accent"><i class="fas fa-check-circle"></i> فارم جمع
+                            کروائیں</button>
+                    </div>
+                </div>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="success-message" style="display: none; text-align: center; padding: 2rem 0;">
+                    <div style="font-size: 4rem; color: var(--success-color); margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 style="color: var(--primary-dark); margin-bottom: 1rem;">جزاک اللہ! آپ کا فارم موصول ہو گیا ہے
+                    </h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">ہماری داخلہ کمیٹی جلد
+                        آپ سے فراہم کردہ نمبر پر رابطہ کرے گی۔ مزید معلومات کے لیے آپ دیے گئے نمبرز پر کال کر سکتے ہیں۔
+                    </p>
+                    <a href="index.html" class="btn btn-primary">ہوم پیج پر جائیں</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer injected via JS -->
+    <div id="footer-container"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function nextStep(step) {
+            // Very basic frontend simulation of moving steps
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            for (let i = 1; i <= step; i++) {
+                if (i < step) {
+                    document.getElementById(`indicator-${i}`).classList.add('completed');
+                    document.getElementById(`indicator-${i}`).innerHTML = '<i class="fas fa-check"></i>';
+                }
+                document.getElementById(`indicator-${step}`).classList.add('active');
+            }
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+
+            document.querySelectorAll('.step').forEach(el => {
+                el.classList.remove('active');
+                el.classList.remove('completed');
+                el.innerHTML = el.id.split('-')[1]; // reset numbers
+            });
+            for (let i = 1; i <= step; i++) {
+                if (i < step) {
+                    document.getElementById(`indicator-${i}`).classList.add('completed');
+                    document.getElementById(`indicator-${i}`).innerHTML = '<i class="fas fa-check"></i>';
+                }
+                document.getElementById(`indicator-${step}`).classList.add('active');
+            }
+        }
+
+        function submitForm() {
+            document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
+            document.querySelector('.step-indicator').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

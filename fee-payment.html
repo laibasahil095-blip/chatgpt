@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فیس شیڈول و ادائیگی - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1572889601072-aee784b16212?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 3rem;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .fee-table th {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .fee-table td {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fee-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .amount {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .method-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .method-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .method-logo {
+            height: 60px;
+            margin-bottom: 1.5rem;
+            object-fit: contain;
+        }
+
+        .account-details {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: right;
+            margin-top: 1.5rem;
+            font-family: var(--font-sans);
+            direction: ltr;
+        }
+
+        .account-details strong {
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-urdu);
+            direction: rtl;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">فیس شیڈول اور طریقہ ادائیگی</h1>
+            <p style="color: var(--secondary-color);">جامعہ کی تعلیمی فیس کا تفصیلی شیڈول اور آن لائن ادائیگی کی معلومات
+            </p>
+        </div>
+    </div>
+
+    <div class="container section">
+        <div class="reveal slide-up">
+            <h2 class="section-title text-center mb-5">سالانہ تعلیمی فیس (2026-2027)</h2>
+            <div style="overflow-x: auto;">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>کورس کا نام</th>
+                            <th>داخلہ فیس (یکمشط)</th>
+                            <th>ماہانہ فیس</th>
+                            <th>سالانہ امتحانی فیس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>درس نظامی (عالمہ کورس)</strong></td>
+                            <td class="amount">Rs. 5,000</td>
+                            <td class="amount">Rs. 3,500</td>
+                            <td class="amount">Rs. 2,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>حفظ القرآن الکریم</strong></td>
+                            <td class="amount">Rs. 3,000</td>
+                            <td class="amount">Rs. 2,500</td>
+                            <td class="amount">Rs. 1,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>آن لائن شارٹ کورسز (LMS)</strong></td>
+                            <td class="amount">-</td>
+                            <td class="amount">Rs. 4,000</td>
+                            <td class="amount">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center text-muted mt-3">نوٹ: مستحق اور نادار طالبات کے لیے فیس میں خصوصی رعایت اور وظائف کی
+                سہولت موجود ہے۔</p>
+        </div>
+
+        <div class="mt-5 pt-5 border-top text-center reveal">
+            <h2 class="section-title mb-4">آن لائن ادائیگی کے طریقے</h2>
+            <p class="mb-5">فیس کی ادائیگی درج ذیل بینک اکاؤنٹس یا موبائل والیٹ کے ذریعے کی جا سکتی ہے۔ ادائیگی کے بعد
+                رسید کی کاپی پورٹل پر اپلوڈ کریں۔</p>
+
+            <div class="payment-methods">
+                <div class="method-card">
+                    <i class="fas fa-university" style="font-size: 3rem; color: #00823b; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #00823b; font-family: var(--font-sans); margin-bottom: 0.5rem;">Meezan Bank</h3>
+                    <p class="text-muted">بینک ٹرانسفر (اسلامک بینکنگ)</p>
+                    <div class="account-details">
+                        <strong>اکاؤنٹ ٹائٹل: Jamia Anwar ul Uloom</strong>
+                        <div>Account No: 0102-3456789123</div>
+                        <div class="mt-1">Branch Code: 0102</div>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div
+                        style="background: #ed1c24; color: #fff; width: 60px; height: 60px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-family: var(--font-sans); font-weight: bold; margin: 0 auto 1.5rem;">
+                        JC</div>
+                    <h3 style="color: #ed1c24; font-family: var(--font-sans); margin-bottom: 0.5rem;">JazzCash</h3>
+                    <p class="text-muted">موبائل اکاؤنٹ کے ذریعے</p>
+                    <div class="account-details">
+                        <strong>اکاؤنٹ ٹائٹل: Jamia Anwar ul Uloom</strong>
+                        <div>Till ID: 00123456</div>
+                        <div class="mt-1">Mobile: 0300-1234567</div>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div
+                        style="background: #009241; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-sans); font-weight: bold; margin: 0 auto 1.5rem;">
+                        ep</div>
+                    <h3 style="color: #009241; font-family: var(--font-sans); margin-bottom: 0.5rem;">Easypaisa</h3>
+                    <p class="text-muted">موبائل اکاؤنٹ کے ذریعے</p>
+                    <div class="account-details">
+                        <strong>اکاؤنٹ ٹائٹل: Jamia Anwar ul Uloom</strong>
+                        <div>Till ID: 987654</div>
+                        <div class="mt-1">Mobile: 0345-1234567</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 text-center">
+                <a href="login.html" class="btn btn-primary"><i class="fas fa-upload"></i> رسید پورٹل پر اپلوڈ کریں</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

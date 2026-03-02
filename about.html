@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ہمارے بارے میں - جامعہ انوار العلوم قاسمیہ للبنات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1572889601072-aee784b16212?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+        }
+
+        .breadcrumb li+li::before {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 5rem 0;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent-color);
+            border-radius: var(--radius-lg);
+            z-index: -1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 3rem;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-right: 1px solid #edf2f7;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .mv-card {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--accent-color);
+            transition: all var(--transition-normal);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mv-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(176, 138, 61, 0.1);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+
+        .founder-msg {
+            background: var(--primary-dark);
+            color: #fff;
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 5rem;
+        }
+
+        .founder-msg::before {
+            content: '\f10e';
+            /* fa-quote-left */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 15rem;
+            color: rgba(255, 255, 255, 0.03);
+            transform: rotateY(180deg);
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #edf2f7;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-msg {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header injected via JS -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 class="page-title">ہمارے بارے میں</h1>
+            <ul class="breadcrumb flex">
+                <li><a href="index.html">ہوم</a></li>
+                <li>ہمارے بارے میں</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="container relative">
+        <div class="stats-grid reveal slide-up">
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">سالہ تجربہ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">موجودہ طالبات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2500+</div>
+                <div class="stat-label">فارغ التحصیل عالمات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">مستند اساتذہ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text reveal">
+                <h2 class="section-title mb-4">جامعہ انوار العلوم کا تعارف</h2>
+                <p style="font-size: 1.1rem; color: var(--text-dark); margin-bottom: 1.5rem; text-align: justify;">
+                    جامعہ انوار العلوم قاسمیہ للبنات ایک مستند اور معیاری دینی درسگاہ ہے جو گزشتہ پندرہ سالوں سے طالبات
+                    کی دینی و عصری تعلیم اور بہترین کردار سازی کے لیے کوشاں ہے۔
+                </p>
+                <p style="text-align: justify;">
+                    ہمارا بنیادی مقصد ایسی باشعور، باعمل اور تعلیم یافتہ ماؤں اور بہنوں کی کھیپ تیار کرنا ہے جو اسلامی
+                    اقدار کی روشنی میں اپنے خاندان اور معاشرے کی بہترین رہنمائی کر سکیں۔ جامعہ میں درس نظامی (عالمہ
+                    کورس)، تجوید و قرأت، حفظ القرآن اور جدید عصری مضامین کی تعلیم انتہائی با پردہ اور محفوظ ماحول میں دی
+                    جاتی ہے۔
+                </p>
+                <p style="text-align: justify; margin-bottom: 2rem;">
+                    جدید دور کے تقاضوں کو مدنظر رکھتے ہوئے، جامعہ نے اپنا بہترین ڈیجیٹل آن لائن لرننگ مینجمنٹ سسٹم
+                    متعارف کروایا ہے، تاکہ اندرون و بیرون ملک مقیم طالبات گھر بیٹھے معیاری اسلامی تعلیم حاصل کر سکیں۔
+                </p>
+                <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <li><i class="fas fa-check-circle" style="color: var(--primary-color); margin-left: 0.5rem;"></i>
+                        خالص اسلامی و باقردہ ماحول</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--primary-color); margin-left: 0.5rem;"></i>
+                        جدید ترین آن لائن سسٹم (LMS)</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--primary-color); margin-left: 0.5rem;"></i>
+                        وسیع اور کشادہ کلاس رومز</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--primary-color); margin-left: 0.5rem;"></i>
+                        منظم امتحانی شیڈول</li>
+                </ul>
+            </div>
+            <div class="about-image reveal" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=800"
+                    alt="Madrasa Intro">
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="section section-bg">
+        <div class="container">
+            <div class="mission-vision">
+                <div class="mv-card reveal">
+                    <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="mb-3" style="font-size: 1.8rem; color: var(--primary-dark);">ہمارا مشن (Mission)</h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">قرآن و سنت کی خالص تعلیمات کو عصر حاضر کے عصری تقاضوں
+                        کے ساتھ ہم آہنگ کر کے نئی نسل کی دینی و اخلاقی تربیت کرنا۔ باعمل اور باصلاحیت عالمات کی تیاری جو
+                        امت مسلمہ کے لیے مشعل راہ ثابت ہوں۔</p>
+                </div>
+                <div class="mv-card reveal" style="transition-delay: 0.2s;">
+                    <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                    <h3 class="mb-3" style="font-size: 1.8rem; color: var(--primary-dark);">ہمارا نصب العین (Vision)
+                    </h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">ایک ایسا عالمی معیار کا اسلامی تعلیمی اور تحقیقی ادارہ
+                        بننا جہاں ہر طالبہ کو علم، عمل اور اخلاق کے زیور سے آراستہ کر کے ایک مثالی مسلم عورت کے روپ میں
+                        معاشرے کا حصہ بنایا جائے۔</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Founder Message -->
+    <div class="container mt-5">
+        <div class="founder-msg reveal">
+            <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 0.5rem;">بانی و مہتمم کا
+                        پیغام</h3>
+                    <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 1.5rem; line-height: 1.4;">"تعلیم نسواں
+                        ایک صدقہ جاریہ ہے، جو پوری نسل کی آبیاری کرتا ہے۔"</h2>
+                    <p style="color: var(--secondary-color); font-size: 1.1rem; line-height: 2; margin-bottom: 1.5rem;">
+                        عزیز طالبات اور معزز والدین! السلام علیکم ورحمۃ اللہ وبرکاتہ۔ جامعہ انوار العلوم قاسمیہ کا قیام
+                        اس عظیم مقصد کے تحت عمل میں لایا گیا تھا کہ ہم اپنی بچیوں کو ایک ایسا محفوظ اور پروقار ماحول
+                        فراہم کر سکیں جہاں وہ دنیاوی تعلیم کے ساتھ ساتھ اپنے خالق و مالك کو بھی پہچان سکیں۔
+                    </p>
+                    <p style="color: var(--secondary-color); font-size: 1.1rem; line-height: 2;">
+                        آج کے پر فتن دور میں بچیوں کی دینی و اخلاقی تربیت ایک بہت بڑی ذمہ داری ہے۔ الحمدللہ، ہم جدید
+                        ٹیکنالوجی (LMS) اور روایتی درسی نظام کے امتزاج سے اس فرض کو بطریق احسن نبھانے کی کوشش کر رہے
+                        ہیں۔ اللہ رب العزت ہمارے اس گلشن کو ہمیشہ آباد رکھے۔
+                    </p>
+                    <div class="mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                        <strong style="display: block; font-size: 1.5rem; color: var(--accent-color);">حضرت مولانا محمد
+                            اسحاق لغاری</strong>
+                        <span style="color: var(--secondary-color);">بانی و مہتمم، جامعہ انوار العلوم قاسمیہ
+                            للبنات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer injected via JS -->
+    <div id="footer-container"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعہ انوار العلوم قاسمیہ للبنات - مستند دینی و عصری تعلیم کا مرکز</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="جامعہ انوار العلوم قاسمیہ للبنات کراچی - خواتین کے لیے مستند دینی تعلیم، درس نظامی، حفظ القرآن اور آن لائن کورسز کا بہترین ادارہ۔">
+    <meta name="keywords"
+        content="جامعہ، انوار العلوم، قاسمیہ، للبنات، کراچی، مدرسہ، طالبات، دینی تعلیم، درس نظامی، آن لائن کورسز">
+    <meta name="author" content="Jamia Anwar ul Uloom">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a6b2f">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Home Specific Styles */
+        .hero-section {
+            background: linear-gradient(rgba(10, 107, 47, 0.85), rgba(6, 74, 32, 0.9)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            text-indent: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 2.5rem;
+            line-height: 2.2;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Abstract Islamic Pattern overlay */
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(var(--accent-color) 2px, transparent 2px);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        /* Features Section */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: -80px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            transition: all var(--transition-normal);
+        }
+
+        .feature-card:hover .feature-icon {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Courses Preview */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .course-card {
+            border: none;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .course-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+        }
+
+        .course-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .course-meta span i {
+            color: var(--primary-color);
+            margin-left: 0.5rem;
+        }
+
+        /* Online LMS Callout */
+        .lms-section {
+            background-color: var(--primary-dark);
+            color: #fff;
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .lms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .lms-content h2 {
+            color: #fff;
+        }
+
+        .lms-content p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .lms-features li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lms-features i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .lms-mockup {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: all var(--transition-slow);
+        }
+
+        .lms-mockup:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff5f56;
+        }
+
+        .dot-y {
+            background: #ffbd2e;
+        }
+
+        .dot-g {
+            background: #27c93f;
+        }
+
+        .mockup-body {
+            height: 300px;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .mockup-bar {
+            height: 40px;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+        }
+
+        /* Announcements & Testimonials */
+        .announcements-list {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            height: 100%;
+        }
+
+        .announcement-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .announcement-item:last-child {
+            border-bottom: none;
+        }
+
+        .announcement-date {
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            min-width: 80px;
+            height: fit-content;
+        }
+
+        .announcement-date strong {
+            display: block;
+            font-size: 1.5rem;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            background: var(--accent-color);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .lms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lms-mockup {
+                transform: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header injected via JS -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-pattern"></div>
+        <div class="container hero-content reveal fade-in">
+            <h1 class="hero-title">جامعہ انوار العلوم قاسمیہ للبنات</h1>
+            <p class="hero-subtitle">طالبات کی دینی و عصری تعلیم کا عظیم اور مستند مرکز، جہاں اعلیٰ اخلاقی اقدار اور
+                جدید تقاضوں کے مطابق تعلیم دی جاتی ہے۔</p>
+            <div class="hero-btns">
+                <a href="admission.html" class="btn btn-accent"><i class="fas fa-user-graduate"></i> آن لائن داخلہ
+                    فارم</a>
+                <a href="courses.html" class="btn btn-outline" style="border-color: #fff; color: #fff;"><i
+                        class="fas fa-book-open"></i> ہمارے کورسز</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <div class="container">
+        <div class="feature-grid reveal">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-praying-hands"></i></div>
+                <h3>خالص اسلامی ماحول</h3>
+                <p>طالبات کے لیے با پردہ اور محفوظ تدریسی ماحول، جہاں شرعی اصولوں کی مکمل پابندی کو یقینی بنایا جاتا ہے۔
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>ڈیجیٹل لرننگ سسٹم</h3>
+                <p>مضبوط ایل ایم ایس (LMS) کے ذریعے آن لائن کلاسز، ریکارڈ شدہ لیکچرز اور امتحانات کا بہترین نظام۔</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>مستند و تجربہ کار اساتذہ</h3>
+                <p>جید اور مستند علما کرام اور معلمات پر مشتمل ماہر تدریسی عملہ جو بہترین تعلیم کی ضمانت ہے۔</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Preview Section -->
+    <section class="section section-bg mt-5">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">تعلیمی پروگرام</span>
+                <h2 class="section-title">ہمارے نمایاں کورسز</h2>
+            </div>
+
+            <div class="course-grid">
+                <!-- Course 1 -->
+                <div class="card course-card reveal">
+                    <div class="course-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1596541530939-ea515d9afb8f?auto=format&fit=crop&q=80&w=600');">
+                        <span class="course-tag">8 سالہ پروگرام</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">درس نظامی (عالمہ کورس)</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> دورانیہ: 8 سال</span>
+                            <span><i class="fas fa-calendar-alt"></i> داخلہ: جاری ہے</span>
+                        </div>
+                        <p>عقائد، فقہ، اصول فقہ، حدیث، اور تفسیر کا جامع اور مستند نصاب جو طالبات کو معاشرے کی بہترین
+                            رہنمائی کے قابل بناتا ہے۔</p>
+                        <a href="courses.html#darse-nizami" class="btn btn-outline w-100 mt-2">مزید تفصیلات</a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="card course-card reveal" style="transition-delay: 0.1s;">
+                    <div class="course-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1606836453181-e2dddbfbac15?auto=format&fit=crop&q=80&w=600');">
+                        <span class="course-tag">3 سالہ پروگرام</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">حفظ القرآن الکریم</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> دورانیہ: 3 سال</span>
+                            <span><i class="fas fa-calendar-alt"></i> داخلہ: جلد شروع</span>
+                        </div>
+                        <p>تجوید کی رعایت کے ساتھ مکمل قرآن مجید حفظ کرنے کا بہترین نظم بمعہ روزانہ کی بنیاد پر دہرائی
+                            کی خصوصیات۔</p>
+                        <a href="courses.html#hifz" class="btn btn-outline w-100 mt-2">مزید تفصیلات</a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="card course-card reveal" style="transition-delay: 0.2s;">
+                    <div class="course-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1585036156171-ec56111005a8?auto=format&fit=crop&q=80&w=600');">
+                        <span class="course-tag">آن لائن کورس</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">شارٹ کورسز (آن لائن)</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> دورانیہ: 6 ماہ</span>
+                            <span><i class="fas fa-wifi"></i> ذریعہ: آن لائن زوم</span>
+                        </div>
+                        <p>عقیدہ، بنیادی فقہی مسائل، تربیت اولاد اور سیرت النبی ﷺ پر مبنی مخصوص دورانیے کے سرٹیفکیٹ
+                            کورسز۔</p>
+                        <a href="courses.html#online" class="btn btn-outline w-100 mt-2">مزید تفصیلات</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 reveal">
+                <a href="courses.html" class="btn btn-primary">تمام کورسز دیکھیں</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LMS Callout Section -->
+    <section class="lms-section">
+        <div class="container">
+            <div class="lms-grid">
+                <div class="lms-content reveal">
+                    <h2>جامعہ کا جدید ڈیجیٹل لرننگ سسٹم</h2>
+                    <p>انوار العلوم قاسمیہ کا آن لائن لرننگ مینجمنٹ سسٹم (LMS) طالبات کو دور دراز علاقوں سے بھی معیاری
+                        اسلامی تعلیم حاصل کرنے کی سہولت فراہم کرتا ہے۔</p>
+
+                    <ul class="lms-features mt-4">
+                        <li><i class="fas fa-check-circle"></i> ہر طالبہ کے لیے انفرادی ڈیش بورڈ</li>
+                        <li><i class="fas fa-check-circle"></i> لائیو آن لائن کلاسز اور ریکارڈ شدہ لیکچرز</li>
+                        <li><i class="fas fa-check-circle"></i> آن لائن اسائنمنٹس اور کوئز سسٹم</li>
+                        <li><i class="fas fa-check-circle"></i> والدین کے لیے حاضری اور نتائج جاننے کا پورٹل</li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <a href="login.html" class="btn btn-accent"><i class="fas fa-sign-in-alt"></i> پورٹل میں لاگ ان
+                            کریں</a>
+                    </div>
+                </div>
+
+                <div class="lms-mockup-wrapper reveal" style="transition-delay: 0.2s;">
+                    <div class="lms-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot dot-r"></div>
+                            <div class="mockup-dot dot-y"></div>
+                            <div class="mockup-dot dot-g"></div>
+                        </div>
+                        <div class="mockup-body">
+                            <!-- Abstract Dashboard Items -->
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <div style="width:150px; height:20px; background:#e2e8f0; border-radius:4px;"></div>
+                                <div
+                                    style="width:40px; height:40px; background:var(--primary-light); border-radius:50%;">
+                                </div>
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:10px;">
+                                <div
+                                    style="height:80px; background:rgba(10, 107, 47, 0.1); border-radius:8px; border-right:3px solid var(--primary-color);">
+                                </div>
+                                <div
+                                    style="height:80px; background:rgba(176, 138, 61, 0.1); border-radius:8px; border-right:3px solid var(--accent-color);">
+                                </div>
+                                <div
+                                    style="height:80px; background:rgba(229, 62, 62, 0.1); border-radius:8px; border-right:3px solid var(--danger-color);">
+                                </div>
+                            </div>
+                            <div class="mockup-bar mt-2"></div>
+                            <div class="mockup-bar"></div>
+                            <div class="mockup-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Testimonials -->
+    <section class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem;">
+
+                <!-- Announcements -->
+                <div class="reveal">
+                    <h3 class="mb-4" style="color: var(--primary-dark); font-size: 2rem;">تازہ ترین اعلانات</h3>
+                    <div class="announcements-list">
+                        <div class="announcement-item">
+                            <div class="announcement-date">
+                                <strong>15</strong><span>شعبان</span>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:0.5rem; font-size:1.1rem;"><a href="#"
+                                        style="color:var(--text-dark);">نئے تعلیمی سال کے داخلوں کا آغاز</a></h4>
+                                <p style="font-size:0.9rem; margin:0;">شوال المکرم سے شروع ہونے والے نئے تعلیمی سال کے
+                                    لیے داخلے جاری ہیں۔ جلد اپنی سیٹ بک کروائیں۔</p>
+                            </div>
+                        </div>
+                        <div class="announcement-item">
+                            <div class="announcement-date">
+                                <strong>02</strong><span>رمضان</span>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:0.5rem; font-size:1.1rem;"><a href="#"
+                                        style="color:var(--text-dark);">خصوصی دورہ تفسیر و ترجمہ قرآن</a></h4>
+                                <p style="font-size:0.9rem; margin:0;">ماہ صیام میں طالبات کے لیے آن لائن دورہ تفسیر کا
+                                    خصوصی اہتمام کیا گیا ہے۔</p>
+                            </div>
+                        </div>
+                        <div class="announcement-item">
+                            <div class="announcement-date">
+                                <strong>28</strong><span>رجب</span>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:0.5rem; font-size:1.1rem;"><a href="#"
+                                        style="color:var(--text-dark);">سالانہ امتحانات کے نتائج کا اعلان</a></h4>
+                                <p style="font-size:0.9rem; margin:0;">تمام طالبات اپنے نتائج آن لائن پورٹل پر لاگ ان کر
+                                    کے چیک کر سکتی ہیں۔</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <a href="news-events.html" class="btn btn-outline"
+                                style="padding: 0.5rem 1.5rem; font-size:1rem;">مزید خبریں دیکھیں</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h3 class="mb-4" style="color: var(--primary-dark); font-size: 2rem;">تاثراتِ طالبات و والدین</h3>
+                    <div class="testimonial-card mb-4">
+                        <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                        <p
+                            style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: var(--text-dark);">
+                            "الحمدللہ، جامعہ انوار العلوم کا تعلیمی معیار نہایت اعلیٰ ہے۔ میری بیٹی عالمہ کورس میں زیر
+                            تعلیم ہے اور اساتذہ کی محنت اور تربیت کا اندازہ اس کے اخلاق و کردار سے بخوبی ہوتا ہے۔"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div
+                                style="width: 50px; height: 50px; border-radius: 50%; background: var(--secondary-color); display:flex; align-items:center; justify-content:center; color:var(--primary-color);">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <strong style="display:block; color:var(--primary-dark);">محمد عبداللہ</strong>
+                                <span style="font-size:0.85rem; color:var(--text-muted);">والد مکرم (طالبہ درجہ
+                                    رابعہ)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                        <p
+                            style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: var(--text-dark);">
+                            "میں آن لائن کورس کی طالبہ ہوں۔ جامعہ کا ایل ایم ایس بہت آسان اور بہترین ہے۔ بیرون ملک ہوتے
+                            ہوئے بھی لائیو کلاسز اور اسائنمنٹس بڑی آسانی سے مکمل کر لیتی ہوں۔"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div
+                                style="width: 50px; height: 50px; border-radius: 50%; background: var(--secondary-color); display:flex; align-items:center; justify-content:center; color:var(--primary-color);">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <strong style="display:block; color:var(--primary-dark);">عائشہ فاطمہ</strong>
+                                <span style="font-size:0.85rem; color:var(--text-muted);">طالبہ (آن لائن شارٹ کورس) —
+                                    لندن</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">اکثر پوچھے گئے سوالات</span>
+                <h2 class="section-title">سوالات و جوابات (FAQ)</h2>
+            </div>
+
+            <div class="reveal slide-up" style="max-width: 800px; margin: 0 auto;">
+                <details class="mb-3"
+                    style="background:#fff; padding:1.5rem; border-radius:12px; box-shadow:var(--shadow-sm); cursor:pointer;">
+                    <summary
+                        style="font-weight:700; color:var(--primary-dark); font-size:1.1rem; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                        جامعہ میں داخلے کا کیا طریقہ کار ہے؟
+                        <i class="fas fa-plus" style="font-size:0.9rem; color:var(--accent-color);"></i>
+                    </summary>
+                    <p class="mt-3 text-muted">داخلے کے لیے آپ آن لائن فارم پُر کر سکتے ہیں یا جامعہ کے دفتر تشریف لا
+                        سکتے ہیں۔ ضروری دستاویزات میں طالبہ کا ب فارم، والد کا شناختی کارڈ اور پچھلی اسکول کی رپورٹ شامل
+                        ہیں۔</p>
+                </details>
+
+                <details class="mb-3"
+                    style="background:#fff; padding:1.5rem; border-radius:12px; box-shadow:var(--shadow-sm); cursor:pointer;">
+                    <summary
+                        style="font-weight:700; color:var(--primary-dark); font-size:1.1rem; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                        کیا بیرون ملک طالبات بھی آن لائن تعلیم حاصل کر سکتی ہیں؟
+                        <i class="fas fa-plus" style="font-size:0.9rem; color:var(--accent-color);"></i>
+                    </summary>
+                    <p class="mt-3 text-muted">جی بالکل! ہمارے پاس کئی ممالک سے طالبات آن لائن ایل ایم ایس کے ذریعے
+                        تعلیم حاصل کر رہی ہیں۔ ٹائم زون کی رعایت کے ساتھ کلاسز کا شیڈول ترتیب دیا جاتا ہے۔</p>
+                </details>
+
+                <details class="mb-3"
+                    style="background:#fff; padding:1.5rem; border-radius:12px; box-shadow:var(--shadow-sm); cursor:pointer;">
+                    <summary
+                        style="font-weight:700; color:var(--primary-dark); font-size:1.1rem; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                        کیا جامعہ میں ہوسٹل کی سہولت موجود ہے؟
+                        <i class="fas fa-plus" style="font-size:0.9rem; color:var(--accent-color);"></i>
+                    </summary>
+                    <p class="mt-3 text-muted">جی ہاں، کیمپس میں قیام پذیر طالبات کے لیے محفوظ اور باپردہ ہوسٹل کی سہولت
+                        موجود ہے، جہاں رہائش کے ساتھ ساتھ بہترین طعام کا بھی انتظام ہے۔</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <div id="footer-container"></div>
+
+    <!-- JS -->
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خبریں اور تقریبات - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-meta i {
+            color: var(--accent-color);
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .blog-title a {
+            color: inherit;
+        }
+
+        .blog-title a:hover {
+            color: var(--primary-color);
+        }
+
+        .blog-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .blog-footer {
+            border-top: 1px solid #edf2f7;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-more {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 4rem;
+        }
+
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            transition: all 0.2s;
+            font-family: var(--font-sans);
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">خبریں اور تقریبات</h1>
+            <p style="color: var(--secondary-color);">جامعہ کی تازہ ترین سرگرمیاں، اعلانات اور اسلامی مضامین</p>
+        </div>
+    </div>
+
+    <div class="container section">
+        <div class="blog-grid reveal slide-up">
+
+            <!-- Post 1 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=800"
+                    alt="News" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 15 شعبان المعظم 1447</span>
+                        <span><i class="fas fa-folder-open"></i> اعلانات</span>
+                    </div>
+                    <h3 class="blog-title"><a href="#">نئے تعلیمی سال کے لیے داخلوں کا آغاز</a></h3>
+                    <p class="blog-excerpt">جامعہ انوار العلوم قاسمیہ میں سال 2026-2027 کے لیے درس نظامی اور حفظ القرآن
+                        کے نئے داخلے شروع ہو گئے ہیں۔ نشستیں محدود ہیں۔</p>
+                    <div class="blog-footer">
+                        <a href="#" class="read-more">مزید پڑھیں <i
+                                class="fas fa-arrow-left mt-1 float-end text-primary"
+                                style="margin-right: 0.5rem;"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1585036156171-ec56111005a8?auto=format&fit=crop&q=80&w=800"
+                    alt="News" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 02 رمضان المبارک 1447</span>
+                        <span><i class="fas fa-folder-open"></i> تقریبات</span>
+                    </div>
+                    <h3 class="blog-title"><a href="#">رمضان المبارک میں طالبات کے لیے آن لائن دورہ تفسیر</a></h3>
+                    <p class="blog-excerpt">ماہ صیام کی فضیلت کے پیش نظر جامعہ نے طالبات کے لیے عصر سے مغرب تک خصوصی آن
+                        لائن دورہ تفسیر کا اہتمام کیا ہے۔</p>
+                    <div class="blog-footer">
+                        <a href="#" class="read-more">مزید پڑھیں <i
+                                class="fas fa-arrow-left mt-1 float-end text-primary"
+                                style="margin-right: 0.5rem;"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1606836453181-e2dddbfbac15?auto=format&fit=crop&q=80&w=800"
+                    alt="News" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 28 رجب المرجب 1447</span>
+                        <span><i class="fas fa-folder-open"></i> مضامین</span>
+                    </div>
+                    <h3 class="blog-title"><a href="#">اسلام میں خواتین کی تعلیم کی اہمیت اور فضیلت</a></h3>
+                    <p class="blog-excerpt">قرآن و سنت کی روشنی میں عورت کی تعلیم اور کردار سازی معاشرے کے لیے کس قدر
+                        ناگریز ہے۔ ایک معلوماتی تحریر۔</p>
+                    <div class="blog-footer">
+                        <a href="#" class="read-more">مزید پڑھیں <i
+                                class="fas fa-arrow-left mt-1 float-end text-primary"
+                                style="margin-right: 0.5rem;"></i></a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1596541530939-ea515d9afb8f?auto=format&fit=crop&q=80&w=800"
+                    alt="News" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 10 جمادی الثانی 1447</span>
+                        <span><i class="fas fa-folder-open"></i> تقریبات</span>
+                    </div>
+                    <h3 class="blog-title"><a href="#">سالانہ جلسہ دستار فضیلت و تقسیم اسناد</a></h3>
+                    <p class="blog-excerpt">گزشتہ روز جامعہ میں فارغ التحصیل ہونے والی 50 عالمات اور 30 حافظات میں اسناد
+                        اور انعامات تقسیم کیے گئے۔</p>
+                    <div class="blog-footer">
+                        <a href="#" class="read-more">مزید پڑھیں <i
+                                class="fas fa-arrow-left mt-1 float-end text-primary"
+                                style="margin-right: 0.5rem;"></i></a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="pagination reveal slide-up">
+            <a href="#" class="page-link"><i class="fas fa-angle-right"></i></a>
+            <a href="#" class="page-link active">1</a>
+            <a href="#" class="page-link">2</a>
+            <a href="#" class="page-link">3</a>
+            <a href="#" class="page-link"><i class="fas fa-angle-left"></i></a>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

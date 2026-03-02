@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اساتذہ پورٹل ڈیش بورڈ - جامعہ انوار العلوم</title>
+    <!-- We will reuse the core Student Portal CSS structure but adjust colors/layout slightly for the Teacher -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Reuse core dashboard structure from student portal */
+        @import url('portal-student.html') screen;
+        /* Conceptual import, using actual copy below for static demo */
+
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #1e293b;
+            color: #fff;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .nav-menu {
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            color: #cbd5e1;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            border-right: 4px solid #38bdf8;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-right: 280px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 90;
+            position: sticky;
+            top: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: #38bdf8;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .user-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .content-area {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats Specific to Teacher */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-right: 4px solid transparent;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .stat-info .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-family: var(--font-sans);
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Teacher Schedule Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 0.75rem 1rem;
+            background: #f8fafc;
+            text-align: right;
+            border-bottom: 2px solid #e2e8f0;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        @media (max-width: 992px) {
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="sidebar-title">اساتذہ پورٹل</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="portal-teacher.html" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i> ڈیش بورڈ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i> میری کلاسز
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-video"></i> لائیو سیشن (Zoom)
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-signature"></i> اسائنمنٹس بنانا
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-clipboard-check"></i> حاضری مارک کریں
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-poll-h"></i> نتائج و مارکس شیٹ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-comment-dots"></i> والدین سے رابطہ
+                </a>
+                <a href="login.html" class="nav-item mt-4" style="color: #fca5a5;">
+                    <i class="fas fa-sign-out-alt"></i> لاگ آؤٹ
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <span style="font-weight: 600; color: var(--text-muted);">اساتذہ ڈیش بورڈ</span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-info text-left">
+                        <strong>مفتی احمد خان</strong>
+                        <span>استاد تفسیر و حدیث</span>
+                    </div>
+                    <div class="avatar">م</div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <h1 class="page-title">السلام علیکم! آپ کا آج کا تعلیمی شیڈول</h1>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card" style="border-left: 4px solid #38bdf8; border-right: none;">
+                        <div class="stat-icon" style="background: rgba(56,189,248,0.1); color: #38bdf8;"><i
+                                class="fas fa-graduation-cap"></i></div>
+                        <div class="stat-info">
+                            <h3>کل طالبات</h3>
+                            <div class="num">145</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--success-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(56,161,105,0.1); color: var(--success-color);"><i
+                                class="fas fa-book-reader"></i></div>
+                        <div class="stat-info">
+                            <h3>مختص کلاسز</h3>
+                            <div class="num">04</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--accent-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(176,138,61,0.1); color: var(--accent-color);"><i
+                                class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>آج کے لیکچرز</h3>
+                            <div class="num">03</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="border-left: 4px solid var(--danger-color); border-right: none;">
+                        <div class="stat-icon" style="background: rgba(229,62,62,0.1); color: var(--danger-color);"><i
+                                class="fas fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <h3>بقیہ چیکنگ</h3>
+                            <div class="num">28</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dash Grid -->
+                <div class="dash-grid">
+
+                    <!-- Left Column (Wider) -->
+                    <div>
+                        <!-- Today's Classes -->
+                        <div class="panel mb-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-calendar-day" style="color:#38bdf8;"></i> آج کی
+                                    کلاسز اور نظام الاوقات</h2>
+                            </div>
+
+                            <div style="overflow-x: auto;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>کلاس کا وقت</th>
+                                            <th>درجہ / کلاس روم</th>
+                                            <th>مضمون</th>
+                                            <th>ایکشن</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td
+                                                style="font-family: var(--font-sans); font-weight: bold; color: var(--primary-dark);">
+                                                08:30 AM</td>
+                                            <td>رابعہ (سیکشن اے)</td>
+                                            <td>اصول شاشی</td>
+                                            <td>
+                                                <button class="btn btn-outline btn-sm"><i
+                                                        class="fas fa-clipboard-list"></i> حاضری</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                style="font-family: var(--font-sans); font-weight: bold; color: var(--primary-dark);">
+                                                09:45 AM</td>
+                                            <td>خامسہ (آن لائن)</td>
+                                            <td>تفسیر جلالین</td>
+                                            <td>
+                                                <button class="btn btn-primary btn-sm"
+                                                    style="background:#38bdf8; border:none;"><i
+                                                        class="fas fa-video"></i> لائیو سٹارٹ</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                                style="font-family: var(--font-sans); font-weight: bold; color: var(--primary-dark);">
+                                                11:00 AM</td>
+                                            <td>سابعہ (فائنل ایئر)</td>
+                                            <td>مشکاۃ المصابیح</td>
+                                            <td>
+                                                <button class="btn btn-outline btn-sm" disabled>آنے والی کلاس</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Assignment Checking -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-edit text-success"></i> اسائنمنٹس برائے چیکنگ
+                                </h2>
+                            </div>
+
+                            <!-- Notice style list -->
+                            <div
+                                style="border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem;">اسائنمنٹ نمبر 3 - اصول فقہ
+                                    </h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="fas fa-users"></i> موصول: 24/30 طالبات</span>
+                                </div>
+                                <span class="badge"
+                                    style="background: rgba(229,62,62,0.1); color: var(--danger-color);">پینڈنگ: 24
+                                    کاپیاں</span>
+                                <button class="btn btn-primary btn-sm">اب چیک کریں</button>
+                            </div>
+
+                            <div
+                                style="border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem;">آن لائن ٹیسٹ - تفسیر</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="fas fa-users"></i> موصول: 45/45 طالبات</span>
+                                </div>
+                                <span class="badge"
+                                    style="background: rgba(56,161,105,0.1); color: var(--success-color);">چیکنگ
+                                    مکمل</span>
+                                <button class="btn btn-outline btn-sm">نتائج شائع کریں</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Sidebar panels) -->
+                    <div>
+                        <!-- Quick Actions -->
+                        <div class="panel mb-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-bolt text-accent"></i> فوری اعمال</h2>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <a href="#"
+                                    style="background: #f8fafc; padding: 1.5rem 1rem; text-align: center; border-radius: var(--radius-md); display: block; color: var(--text-dark); border: 1px solid #edf2f7; transition: all 0.2s;">
+                                    <i class="fas fa-bullhorn"
+                                        style="font-size: 1.5rem; color: var(--accent-color); margin-bottom: 0.5rem;"></i>
+                                    <span style="display: block; font-weight: 600; font-size: 0.9rem;">کلاس
+                                        اعلانات</span>
+                                </a>
+                                <a href="#"
+                                    style="background: #f8fafc; padding: 1.5rem 1rem; text-align: center; border-radius: var(--radius-md); display: block; color: var(--text-dark); border: 1px solid #edf2f7; transition: all 0.2s;">
+                                    <i class="fas fa-file-upload"
+                                        style="font-size: 1.5rem; color: #38bdf8; margin-bottom: 0.5rem;"></i>
+                                    <span style="display: block; font-weight: 600; font-size: 0.9rem;">نوٹس اپلوڈ</span>
+                                </a>
+                                <a href="#"
+                                    style="background: #f8fafc; padding: 1.5rem 1rem; text-align: center; border-radius: var(--radius-md); display: block; color: var(--text-dark); border: 1px solid #edf2f7; transition: all 0.2s;">
+                                    <i class="fas fa-question-circle"
+                                        style="font-size: 1.5rem; color: var(--success-color); margin-bottom: 0.5rem;"></i>
+                                    <span style="display: block; font-weight: 600; font-size: 0.9rem;">کوئز
+                                        بنائیں</span>
+                                </a>
+                                <a href="#"
+                                    style="background: #f8fafc; padding: 1.5rem 1rem; text-align: center; border-radius: var(--radius-md); display: block; color: var(--text-dark); border: 1px solid #edf2f7; transition: all 0.2s;">
+                                    <i class="fas fa-chart-line"
+                                        style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+                                    <span style="display: block; font-weight: 600; font-size: 0.9rem;">کلاس
+                                        پروگریس</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سٹوڈنٹ پورٹل ڈیش بورڈ - جامعہ انوار العلوم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Dashboard Layout */
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--primary-dark);
+            color: #fff;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .nav-menu {
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            color: var(--secondary-dark);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            border-right: 4px solid var(--accent-color);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-right: 280px;
+            /* Space for sidebar */
+            padding: 0;
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header */
+        .top-header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 90;
+            position: sticky;
+            top: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-light);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .user-info strong {
+            display: block;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .user-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-right: 4px solid transparent;
+        }
+
+        .stat-card:nth-child(1) {
+            border-color: var(--primary-color);
+        }
+
+        .stat-card:nth-child(2) {
+            border-color: var(--accent-color);
+        }
+
+        .stat-card:nth-child(3) {
+            border-color: var(--success-color);
+        }
+
+        .stat-card:nth-child(4) {
+            border-color: var(--danger-color);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon {
+            background: rgba(10, 107, 47, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: rgba(176, 138, 61, 0.1);
+            color: var(--accent-color);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success-color);
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger-color);
+        }
+
+        .stat-info h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .stat-info .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-family: var(--font-sans);
+        }
+
+        /* Dashboard Grid Layout */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Course List */
+        .course-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .course-item:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .course-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .progress-container {
+            width: 150px;
+            text-align: left;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            width: 100%;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success-color);
+            border-radius: 4px;
+        }
+
+        /* Notices / Calendar */
+        .notice-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+
+        .notice-date {
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .notice-content h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .notice-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        @media (max-width: 992px) {
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            /* Slide offscreen to right */
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .course-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .progress-container {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+                <div class="sidebar-title">جامعہ ڈیجیٹل پورٹل</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="portal-student.html" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i> ڈیش بورڈ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book-reader"></i> میرے کورسز
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-video"></i> لائیو کلاسز
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-tasks"></i> اسائنمنٹس
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-calendar-check"></i> حاضری کا ریکارڈ
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-invoice-dollar"></i> فیس چالان
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i> سیٹنگز
+                </a>
+                <a href="login.html" class="nav-item mt-4" style="color: #fca5a5;">
+                    <i class="fas fa-sign-out-alt"></i> لاگ آؤٹ
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <span style="font-weight: 600; color: var(--text-muted);">طالب علم پورٹل</span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-info text-left">
+                        <strong>عائشہ صدیقہ</strong>
+                        <span>رول نمبر: 1045 (درجہ رابعہ)</span>
+                    </div>
+                    <div class="avatar">ع</div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <h1 class="page-title">السلام علیکم، عائشہ! خوش آمدید</h1>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                        <div class="stat-info">
+                            <h3>کورسز</h3>
+                            <div class="num">06</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="stat-info">
+                            <h3>بقیہ اسائنمنٹس</h3>
+                            <div class="num">02</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>حاضری</h3>
+                            <div class="num">92%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-medal"></i></div>
+                        <div class="stat-info">
+                            <h3>آخری نتیجہ</h3>
+                            <div class="num">A+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dash Grid -->
+                <div class="dash-grid">
+
+                    <!-- Left Column (Wider) -->
+                    <div>
+                        <!-- Continue Learning -->
+                        <div class="panel mb-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-play-circle text-primary"></i> جاری کلاسز اور
+                                    نصاب</h2>
+                                <a href="#" class="btn btn-outline"
+                                    style="padding: 0.4rem 1rem; font-size: 0.9rem;">تمام دیکھیں</a>
+                            </div>
+
+                            <div class="course-list">
+                                <div class="course-item">
+                                    <div class="course-info">
+                                        <div class="course-icon"><i class="fas fa-quran"></i></div>
+                                        <div>
+                                            <h3 style="font-size: 1.1rem; margin-bottom: 0;">تفسیر جلالین حصہ اول</h3>
+                                            <span style="color: var(--text-muted); font-size: 0.9rem;">استاد: مفتی احمد
+                                                خان</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="progress-container">
+                                            <div
+                                                style="display:flex; justify-content:space-between; font-size:0.85rem;">
+                                                <span>تکمیل</span> <span>65%</span>
+                                            </div>
+                                            <div class="progress-bar-bg">
+                                                <div class="progress-fill" style="width: 65%;"></div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary"
+                                            style="padding: 0.5rem 1rem; font-size: 0.9rem;">کلاس میں جائیں</button>
+                                    </div>
+                                </div>
+
+                                <div class="course-item">
+                                    <div class="course-info">
+                                        <div class="course-icon"><i class="fas fa-book-open"></i></div>
+                                        <div>
+                                            <h3 style="font-size: 1.1rem; margin-bottom: 0;">مشکاۃ المصابیح</h3>
+                                            <span style="color: var(--text-muted); font-size: 0.9rem;">استاد: مولانا
+                                                قاسم محمود</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="progress-container">
+                                            <div
+                                                style="display:flex; justify-content:space-between; font-size:0.85rem;">
+                                                <span>تکمیل</span> <span>40%</span>
+                                            </div>
+                                            <div class="progress-bar-bg">
+                                                <div class="progress-fill"
+                                                    style="width: 40%; background: var(--accent-color);"></div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary"
+                                            style="padding: 0.5rem 1rem; font-size: 0.9rem;">کلاس میں جائیں</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assignments To Do -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-file-alt text-primary"></i> التوا میں اسائنمنٹس
+                                </h2>
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr
+                                        style="background: #f8fafc; text-align: right; border-bottom: 2px solid #e2e8f0;">
+                                        <th style="padding: 0.75rem 1rem;">مضمون</th>
+                                        <th style="padding: 0.75rem 1rem;">عنوان</th>
+                                        <th style="padding: 0.75rem 1rem;">آخری تاریخ</th>
+                                        <th style="padding: 0.75rem 1rem;">سٹیٹس</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #edf2f7;">
+                                        <td style="padding: 1rem;">اصول فقہ</td>
+                                        <td style="padding: 1rem;">اجماع کی شرعی حیثیت</td>
+                                        <td
+                                            style="padding: 1rem; color: var(--danger-color); font-family: var(--font-sans);">
+                                            25 Oct, 2026</td>
+                                        <td style="padding: 1rem;"><span class="badge badge-primary">جمع کروائیں</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1rem;">عربی گرامر</td>
+                                        <td style="padding: 1rem;">فعل ماضی کی گردانیں</td>
+                                        <td style="padding: 1rem; font-family: var(--font-sans);">28 Oct, 2026</td>
+                                        <td style="padding: 1rem;"><span class="badge badge-primary">جمع کروائیں</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Sidebar panels) -->
+                    <div>
+                        <!-- Notices -->
+                        <div class="panel mb-4">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-bell text-accent"></i> تازہ ترین نوٹس</h2>
+                            </div>
+                            <div class="notices-list">
+                                <div class="notice-item">
+                                    <div class="notice-date">22<br>Oct</div>
+                                    <div class="notice-content">
+                                        <h4>شعبان کی تعطیلات کا اعلان</h4>
+                                        <p>جامعہ 25 شعبان سے یکم شوال تک بند رہے گا۔</p>
+                                    </div>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">18<br>Oct</div>
+                                    <div class="notice-content">
+                                        <h4>اسائنمنٹ جمع کروانے کی آخری تاریخ</h4>
+                                        <p>تمام طالبات اپنی ماہانہ تفویض (Assignment) بر وقت جمع کروائیں۔</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Today -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2 class="panel-title"><i class="fas fa-calendar-day text-success"></i> آج کی کلاسز
+                                </h2>
+                            </div>
+
+                            <div
+                                style="position: relative; padding-right: 1.5rem; border-right: 2px solid #e2e8f0; margin-top: 1rem;">
+                                <!-- Timeline item -->
+                                <div style="position: relative; margin-bottom: 1.5rem;">
+                                    <div
+                                        style="position: absolute; right: -1.9rem; top: 0; width: 14px; height: 14px; background: var(--primary-color); border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.2rem; font-size: 1rem;">09:00 AM - ترجمہ قرآن</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="fas fa-video"></i> لائیو کلاس (کلاس روم 1)</span>
+                                </div>
+
+                                <div style="position: relative; margin-bottom: 1.5rem;">
+                                    <div
+                                        style="position: absolute; right: -1.9rem; top: 0; width: 14px; height: 14px; background: var(--accent-color); border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.2rem; font-size: 1rem;">10:30 AM - حدیث شریف</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="fas fa-users"></i> ریکارڈنگ دستیاب ہے</span>
+                                </div>
+
+                                <div style="position: relative;">
+                                    <div
+                                        style="position: absolute; right: -1.9rem; top: 0; width: 14px; height: 14px; background: #cbd5e1; border-radius: 50%; border: 3px solid #fff;">
+                                    </div>
+                                    <h4 style="margin: 0 0 0.2rem; font-size: 1rem;">12:00 PM - فقہ</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="fas fa-clock"></i> آنے والی کلاس (Zoom)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple Sidebar Toggle for Mobile
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

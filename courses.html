@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلیمی پروگرام - جامعہ انوار العلوم قاسمیہ للبنات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(6, 74, 32, 0.8), rgba(10, 107, 47, 0.9)), url('https://images.unsplash.com/photo-1596541530939-ea515d9afb8f?auto=format&fit=crop&q=80&w=1920&ixlib=rb-4.0.3') center/cover;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+        }
+
+        .breadcrumb li+li::before {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        /* Course List Layout */
+        .course-list-item {
+            display: flex;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            transition: all var(--transition-normal);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            scroll-margin-top: 100px;
+        }
+
+        .course-list-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-img-col {
+            flex: 0 0 400px;
+            position: relative;
+        }
+
+        .course-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+        }
+
+        .course-content-col {
+            padding: 3rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .course-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .meta-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .meta-text strong {
+            display: block;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .meta-text span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .course-desc {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .course-syllabus h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .syllabus-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .syllabus-list li {
+            position: relative;
+            padding-right: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .syllabus-list li::before {
+            content: '\f058';
+            /* fa-check-circle */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 5px;
+            color: var(--success-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .course-list-item {
+                flex-direction: column;
+            }
+
+            .course-img-col {
+                flex: none;
+                height: 300px;
+            }
+
+            .course-meta-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .course-content-col {
+                padding: 2rem;
+            }
+
+            .syllabus-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .course-meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header injected via JS -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container reveal fade-in">
+            <h1 class="page-title">ہمارے تعلیمی پروگرام (کورسز)</h1>
+            <ul class="breadcrumb flex">
+                <li><a href="index.html">ہوم</a></li>
+                <li>کورسز</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Courses List -->
+    <section class="section section-bg">
+        <div class="container">
+
+            <!-- Course 1 -->
+            <div id="darse-nizami" class="course-list-item reveal slide-up">
+                <div class="course-img-col">
+                    <span class="course-tag">کمپلیٹ پروگرام</span>
+                    <img src="https://images.unsplash.com/photo-1596541530939-ea515d9afb8f?auto=format&fit=crop&q=80&w=600"
+                        alt="Dars e Nizami" class="course-img">
+                </div>
+                <div class="course-content-col">
+                    <div>
+                        <h2 class="course-title">درس نظامی (عالمہ کورس)</h2>
+                        <p class="course-desc">
+                            عالمہ کورس ایک جامع اور مستند 8 سالہ نصاب ہے جو بچیوں کو عالمہ اور فاضلہ بناتا ہے۔ اس کورس
+                            میں تفسیر قرآن، علم الحدیث، فقہ اسلامی، عربی گرامر (صرف و نحو)، عقائد اور اصول فقہ کو تفصیل
+                            سے پڑھایا جاتا ہے۔
+                        </p>
+
+                        <div class="course-meta-grid">
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-clock"></i></div>
+                                <div class="meta-text">
+                                    <strong>دورانیہ</strong>
+                                    <span>8 سال (مرحلہ وار)</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-user-check"></i></div>
+                                <div class="meta-text">
+                                    <strong>اہلیت</strong>
+                                    <span>میٹرک یا مساوی</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-certificate"></i></div>
+                                <div class="meta-text">
+                                    <strong>سرٹیفکیٹ</strong>
+                                    <span>وفاق المدارس سے ملحق</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-syllabus">
+                            <h4>نمایاں مضامین (نصاب):</h4>
+                            <ul class="syllabus-list">
+                                <li>تفسیر جلالین و ترجمہ قرآن</li>
+                                <li>مشکاۃ المصابیح و صحاح ستہ</li>
+                                <li>ہدایہ، قدوری (فقہ اسلامی)</li>
+                                <li>عربی ادب، صرف اور نحو</li>
+                                <li>علم العقائد و سیرت النبی ﷺ</li>
+                                <li>اصول فقہ و اصول تفسیر</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="admission.html" class="btn btn-primary"><i class="fas fa-file-signature"></i> داخلہ
+                            فارم پر کریں</a>
+                        <a href="login.html" class="btn btn-outline" style="margin-right: 1rem;"><i
+                                class="fas fa-laptop-house"></i> آن لائن کلاسز</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div id="hifz" class="course-list-item reveal slide-up">
+                <div class="course-img-col">
+                    <span class="course-tag">حفظ پروگرام</span>
+                    <img src="https://images.unsplash.com/photo-1606836453181-e2dddbfbac15?auto=format&fit=crop&q=80&w=600"
+                        alt="Hifz" class="course-img">
+                </div>
+                <div class="course-content-col">
+                    <div>
+                        <h2 class="course-title">حفظِ قرآنِ کریم و ناظرہ</h2>
+                        <p class="course-desc">
+                            اس شعبہ میں قرآنی آیات کو تجوید کے اصولوں کی مکمل رعایت کے ساتھ حفظ کروایا جاتا ہے۔ طالبات
+                            کی روزانہ، ہفتہ وار اور ماہانہ بنیادوں پر منزل سنی جاتی ہے تاکہ کلام پاک مضبوطی سے یاد رہے۔
+                        </p>
+
+                        <div class="course-meta-grid">
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-clock"></i></div>
+                                <div class="meta-text">
+                                    <strong>دورانیہ</strong>
+                                    <span>3 سال (تقریباً)</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-user-check"></i></div>
+                                <div class="meta-text">
+                                    <strong>اہلیت</strong>
+                                    <span>ابتدائی ناظرہ پاس</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-mosque"></i></div>
+                                <div class="meta-text">
+                                    <strong>کلاس کا وقت</strong>
+                                    <span>صبح 8 تا 2 بجے</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-syllabus">
+                            <h4>خصوصیات:</h4>
+                            <ul class="syllabus-list">
+                                <li>ماہر اور مستند حافظات معلمات</li>
+                                <li>تجوید و مخارج کی خصوصی مشق</li>
+                                <li>یومیہ سبق، سبقی اور منزل کی سماعت</li>
+                                <li>بنیادی اسلامی آداب و دعائیں</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="admission.html" class="btn btn-primary"><i class="fas fa-file-signature"></i> داخلہ
+                            فارم پر کریں</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div id="online" class="course-list-item reveal slide-up">
+                <div class="course-img-col">
+                    <span class="course-tag">LMS سرٹیفکیٹ</span>
+                    <img src="https://images.unsplash.com/photo-1585036156171-ec56111005a8?auto=format&fit=crop&q=80&w=600"
+                        alt="Online Short Courses" class="course-img">
+                </div>
+                <div class="course-content-col">
+                    <div>
+                        <h2 class="course-title">آن لائن شارٹ کورسز (جدید LMS)</h2>
+                        <p class="course-desc">
+                            یہ کورسز بیرون ملک یا دور دراز مقیم ان خواتین کے لیے ڈیزائن کیے گئے ہیں جو ریگولر کلاسز نہیں
+                            لے سکتیں۔ تمام کلاسز جامعہ کے جدید LMS پورٹل پر زوم کے ذریعے لائیو ہوتی ہیں اور ریکارڈنگز
+                            دستیاب ہوتی ہیں۔
+                        </p>
+
+                        <div class="course-meta-grid">
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-clock"></i></div>
+                                <div class="meta-text">
+                                    <strong>دورانیہ</strong>
+                                    <span>6 تا 12 ماہ</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-wifi"></i></div>
+                                <div class="meta-text">
+                                    <strong>ذریعہ تعلیم</strong>
+                                    <span>آن لائن (LMS & Zoom)</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon"><i class="fas fa-video"></i></div>
+                                <div class="meta-text">
+                                    <strong>ریکارڈنگز</strong>
+                                    <span>ہر وقت دستیاب</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-syllabus">
+                            <h4>دستیاب شارٹ کورسز:</h4>
+                            <ul class="syllabus-list">
+                                <li>فہم القرآن کورس (ترجمہ و بنیادی تفسیر)</li>
+                                <li>تربیت اولاد و اصلاح خواتین کورس</li>
+                                <li>فقہ النساء (خواتین کے مخصوص مسائل)</li>
+                                <li>عربی بول چال (Spoken Arabic)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="admission.html" class="btn btn-primary"><i class="fas fa-file-signature"></i> داخلہ فیس
+                            جمع کروائیں</a>
+                        <a href="login.html" class="btn btn-accent" style="margin-right: 1rem;"><i
+                                class="fas fa-sign-in-alt"></i> ایل ایم ایس لاگ ان</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer injected via JS -->
+    <div id="footer-container"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
